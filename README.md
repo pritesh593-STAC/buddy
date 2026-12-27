@@ -1,36 +1,49 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# AI Coding Journey
 
-## Getting Started
+A self-paced AI engineering roadmap with 13 chapters and 246 checkable topics.
+Built with Next.js, TypeScript, Tailwind CSS, and Lucide icons.
 
-First, run the development server:
+## Run locally
 
-```bash
+```sh
+npm install
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open http://localhost:3000.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Production and verification
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+```sh
+npm run lint
+npm run build
+npm start
+```
 
-## Learn More
+Browser regression tests run against the production build on port 3100:
 
-To learn more about Next.js, take a look at the following resources:
+```sh
+npx playwright install chromium
+npm run test:e2e
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+Tests cover checkbox and keyboard interaction, saved-progress recovery, refresh
+persistence, search, filters, reset confirmation, theme persistence, mobile layout,
+and the timetable's daily reset.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Progress and privacy
 
-## Deploy on Vercel
+Progress, theme, and timetable sessions are stored in the visitor's LocalStorage.
+Each browser has its own progress. No accounts or server database are required.
+Data is specific to the site's address and browser, and does not sync across devices.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+The existing `agentpath-*` storage keys are retained. The tracker also recovers
+completed-topic IDs saved with the incorrect `topic-` prefix by earlier versions.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Curriculum
+
+Edit `src/lib/curriculum.ts` to add or update topics. Keep existing IDs stable
+when editing titles or reordering topics so saved progress continues to work.
+
+Reusable UI components live in `src/components/`; persistence and date handling
+are in `src/lib/` and `src/hooks/`.
